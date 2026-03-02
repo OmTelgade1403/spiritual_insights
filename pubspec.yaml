@@ -1,0 +1,78 @@
+name: spiritual_insights
+description: A calm, devotional, modern spiritual mobile application with AI-based spiritual guidance.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+  flutter: ">=3.13.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+
+
+  # Firebase
+  firebase_core: ^2.28.0
+  firebase_auth: ^4.19.0
+  cloud_firestore: ^4.16.0
+  firebase_storage: ^11.7.0
+
+  # State Management
+  flutter_riverpod: ^2.4.10
+  riverpod_annotation: ^2.3.0
+
+  # DI/Service Locator
+  get_it: ^7.6.0
+
+  # Models & Utilities
+  equatable: ^2.0.5
+  freezed_annotation: ^2.4.1
+
+  # HTTP & API
+  http: ^1.1.0
+
+  # UI/Animation
+  animations: ^2.0.8
+
+  # PDF Viewing
+  pdfx: ^2.6.0
+
+  # Audio
+  just_audio: ^0.9.34
+
+  # Video
+  video_player: ^2.8.1
+
+  # Internationalization
+  intl: ^0.20.2
+
+  # Date & Time
+  clock: ^1.1.1
+
+  # Logging
+  logger: ^2.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^2.0.0
+  build_runner: ^2.4.8
+  freezed: ^2.4.5
+  riverpod_generator: ^2.3.0
+
+flutter:
+  uses-material-design: true
+
+  # Localization files
+  generate: true
+
+  # Assets
+  assets:
+    - assets/images/
+    - assets/l10n/

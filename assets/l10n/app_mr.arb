@@ -1,0 +1,51 @@
+{
+  "appTitle": "आध्यात्मिक दृष्टि",
+  "home": "होम",
+  "japMala": "जप माळा",
+  "aiGuide": "एआই गाइड",
+  "kidsZone": "मुलांचा क्षेत्र",
+  "audio": "ऑडियो",
+  "videos": "व्हिडिओ",
+  "books": "पुस्तकें",
+  "settings": "सेटिंग्स",
+  "todayQuote": "आजचा प्रस्तुत वाक्य",
+  "todayMantra": "आजचा मंत्र",
+  "dailyCount": "आज: {count}",
+  "@dailyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalCount": "एकूण: {count}",
+  "@totalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mantras": "मंत्र",
+  "bhajans": "भजन",
+  "aarti": "आरती",
+  "meditation": "ध्यान",
+  "stories": "कथा",
+  "coloring": "रंग करणे",
+  "activities": "क्रियाकलाप",
+  "spiritualBooks": "आध्यात्मिक पुस्तकें",
+  "kidBooks": "मुलांची पुस्तकें",
+  "coloringPages": "रंग करण्याची पृष्ठे",
+  "searchBooks": "पुस्तकें शोधा...",
+  "welcome": "स्वागत आहे",
+  "exploreFeatures": "आमच्या वैशिष्ट्यांचा अन्वेषण करा",
+  "spiritualGuidance": "आध्यात्मिक मार्गदर्शन",
+  "learnStories": "कथा शिका",
+  "listenAudio": "ऑडियो ऐका",
+  "watchVideos": "व्हिडिओ पहा",
+  "readBooks": "पुस्तकें वाचा",
+  "safe": "सुरक्षित आणि वयोमान-योग्य",
+  "instructions": "मणी मोजण्यासाठी क्लिक करा. रीसेट करण्यासाठी दुहेरी-क्लिक करा.",
+  "save": "जतन करा",
+  "reset": "रीसेट करा"
+}
