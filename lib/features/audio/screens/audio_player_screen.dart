@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../controllers/audio_controller.dart';
 import '../services/download_manager.dart';
+import '../widgets/alarm_dialog.dart';
 
 class AudioPlayerScreen extends ConsumerStatefulWidget {
   const AudioPlayerScreen({Key? key}) : super(key: key);
@@ -78,7 +79,15 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.alarm_add),
-            onPressed: () {}, // TODO: Implement alarm setup
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => AlarmDialog(
+                  trackName: track.title,
+                  trackUrl: track.url,
+                ),
+              );
+            },
           ),
         ],
       ),

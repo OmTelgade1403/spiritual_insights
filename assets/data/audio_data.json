@@ -10,36 +10,27 @@
     {
       "id": "stotra_1",
       "title": "Hanuman Chalisa",
-      "artist": "Traditional",
+      "artist": "Gulshan Kumar",
       "category": "Stotras & Chants",
-      "url": "asset:///assets/audio/hanuman_chalisa.mp3",
+      "url": "asset:///assets/audio/Gulshan_Kumar_-_Sheree_Hanuman_Chalisa_(mp3.pm).mp3",
       "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Hanuman_in_a_standing_posture.jpg/800px-Hanuman_in_a_standing_posture.jpg",
-      "isLocal": true
-    },
-    {
-      "id": "stotra_2",
-      "title": "Ganpati Atharvashirsha",
-      "artist": "Traditional",
-      "category": "Stotras & Chants",
-      "url": "asset:///assets/audio/ganpati_atharvashirsha.mp3",
-      "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Ganesha_Basohli_miniature_circa_1730_Dubost.jpg/800px-Ganesha_Basohli_miniature_circa_1730_Dubost.jpg",
       "isLocal": true
     },
     {
       "id": "bhajan_1",
       "title": "Achyutam Keshavam",
-      "artist": "Traditional",
+      "artist": "Nitin Devka",
       "category": "Bhajans",
-      "url": "asset:///assets/audio/achyutam_keshavam.mp3",
+      "url": "asset:///assets/audio/Nitin_Devka_-_Achyutam_Keshavam_Krishna_Damodaram_(mp3.pm).mp3",
       "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Krishna_with_flute.jpg/800px-Krishna_with_flute.jpg",
       "isLocal": true
     },
     {
       "id": "abhang_1",
       "title": "Kanada Raja Pandharicha",
-      "artist": "Traditional",
+      "artist": "Mahesh Kale",
       "category": "Marathi Abhang",
-      "url": "asset:///assets/audio/kanada_raja.mp3",
+      "url": "asset:///assets/audio/Mahesh_Kale_-_Kanada_Raja_Pandharicha_(mp3.pm).mp3",
       "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Vitthala_Rukmini.jpg/800px-Vitthala_Rukmini.jpg",
       "isLocal": true
     },
@@ -48,16 +39,16 @@
       "title": "Gayatri Mantra",
       "artist": "Traditional",
       "category": "Mantras",
-      "url": "asset:///assets/audio/gayatri_mantra.mp3",
+      "url": "asset:///assets/audio/14_Gayatry_Mantra_-_klub_i_ogi_OUM.RU_-_Daria_-_klub_i_ogi_OUM.RU_(mp3.pm).mp3",
       "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Goddess_Gayatri.jpg/800px-Goddess_Gayatri.jpg",
       "isLocal": true
     },
     {
       "id": "aarti_1",
       "title": "Om Jai Jagdish Hare",
-      "artist": "Traditional",
+      "artist": "Anup Jalota",
       "category": "Aarti",
-      "url": "asset:///assets/audio/om_jai_jagdish_hare.mp3",
+      "url": "asset:///assets/audio/Anup_Jalota_-_Om_Jai_Jagdish_Hare_(mp3.pm).mp3",
       "artUri": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Vishnu_and_Lakshmi_on_Garuda.jpg/800px-Vishnu_and_Lakshmi_on_Garuda.jpg",
       "isLocal": true
     }
