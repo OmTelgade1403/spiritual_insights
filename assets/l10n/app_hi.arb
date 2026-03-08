@@ -1,0 +1,51 @@
+{
+  "appTitle": "आध्यात्मिक अंतर्दृष्टि",
+  "home": "होम",
+  "japMala": "जप माला",
+  "aiGuide": "एआई गाइड",
+  "kidsZone": "बच्चों का क्षेत्र",
+  "audio": "ऑडियो",
+  "videos": "वीडियो",
+  "books": "किताबें",
+  "settings": "सेटिंग्स",
+  "todayQuote": "आज का उद्धरण",
+  "todayMantra": "आज का मंत्र",
+  "dailyCount": "आज: {count}",
+  "@dailyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalCount": "कुल: {count}",
+  "@totalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mantras": "मंत्र",
+  "bhajans": "भजन",
+  "aarti": "आरती",
+  "meditation": "ध्यान",
+  "stories": "कहानियां",
+  "coloring": "रंगाई",
+  "activities": "गतिविधियां",
+  "spiritualBooks": "आध्यात्मिक किताबें",
+  "kidBooks": "बच्चों की किताबें",
+  "coloringPages": "रंगाई के पन्ने",
+  "searchBooks": "किताबें खोजें...",
+  "welcome": "स्वागत है",
+  "exploreFeatures": "हमारी विशेषताओं का अन्वेषण करें",
+  "spiritualGuidance": "आध्यात्मिक मार्गदर्शन",
+  "learnStories": "कहानियां सीखें",
+  "listenAudio": "ऑडियो सुनें",
+  "watchVideos": "वीडियो देखें",
+  "readBooks": "किताबें पढ़ें",
+  "safe": "सुरक्षित और आयु-उपयुक्त",
+  "instructions": "मणियों को गिनने के लिए क्लिक करें। रीसेट करने के लिए डबल-क्लिक करें।",
+  "save": "सहेजें",
+  "reset": "रीसेट करें"
+}

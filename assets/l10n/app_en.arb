@@ -1,0 +1,51 @@
+{
+  "appTitle": "Spiritual Insights",
+  "home": "Home",
+  "japMala": "Jap Mala",
+  "aiGuide": "AI Guide",
+  "kidsZone": "Kids Zone",
+  "audio": "Audio",
+  "videos": "Videos",
+  "books": "Books",
+  "settings": "Settings",
+  "todayQuote": "Today's Quote",
+  "todayMantra": "Today's Mantra",
+  "dailyCount": "Today: {count}",
+  "@dailyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalCount": "Total: {count}",
+  "@totalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mantras": "Mantras",
+  "bhajans": "Bhajans",
+  "aarti": "Aarti",
+  "meditation": "Meditation",
+  "stories": "Stories",
+  "coloring": "Coloring",
+  "activities": "Activities",
+  "spiritualBooks": "Spiritual Books",
+  "kidBooks": "Kids Books",
+  "coloringPages": "Coloring Pages",
+  "searchBooks": "Search Books...",
+  "welcome": "Welcome",
+  "exploreFeatures": "Explore Our Features",
+  "spiritualGuidance": "Spiritual Guidance",
+  "learnStories": "Learn Stories",
+  "listenAudio": "Listen Audio",
+  "watchVideos": "Watch Videos",
+  "readBooks": "Read Books",
+  "safe": "Safe & Age-Appropriate",
+  "instructions": "Click beads to count. Double-click to reset.",
+  "save": "Save",
+  "reset": "Reset"
+}

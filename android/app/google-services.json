@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1058650375891",
+    "project_id": "spritualinsights14",
+    "storage_bucket": "spritualinsights14.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1058650375891:android:3bc27965c2389d481df626",
+        "android_client_info": {
+          "package_name": "com.spiritualinsights.spiritualinsights"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEHnW2VoX3uuIAaSA3EcIIypfowom8-ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
