@@ -37,13 +37,13 @@ class AudioAlarmService {
     required String trackTitle,
     required DateTime dateTime,
   }) async {
-    final androidDetails = AndroidNotificationDetails(
+    const androidDetails = AndroidNotificationDetails(
       'audio_alarm_channel',
       'Audio Alarms',
       importance: Importance.max,
       priority: Priority.high,
-      sound: const RawResourceAndroidNotificationSound('notification_sound'),
-      actions: const [
+      sound: RawResourceAndroidNotificationSound('notification_sound'),
+      actions: [
         AndroidNotificationAction('dismiss', 'Dismiss'),
         AndroidNotificationAction('play', 'Play'),
       ],
@@ -53,7 +53,7 @@ class AudioAlarmService {
       sound: 'notification_sound.aiff',
     );
 
-    final details = NotificationDetails(
+    const details = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -65,12 +65,13 @@ class AudioAlarmService {
         'Your daily spiritual audio is ready',
         tz.TZDateTime.from(dateTime, tz.local),
         details,
-        androidScheduleMode: AndroidScheduleMode.exactAndAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );
     } catch (e) {
-      print('Error setting audio alarm: $e');
+      // Log error when logging framework is implemented
+      // print('Error setting audio alarm: $e');
     }
   }
 
@@ -89,19 +90,19 @@ class AudioAlarmService {
     for (int dayIndex = 0; dayIndex < repeatDays.length; dayIndex++) {
       final dayOfWeek = _getDayOfWeek(repeatDays[dayIndex]);
 
-      final androidDetails = AndroidNotificationDetails(
+      const androidDetails = AndroidNotificationDetails(
         'audio_alarm_channel_daily',
         'Daily Audio Alarms',
         importance: Importance.max,
         priority: Priority.high,
-        sound: const RawResourceAndroidNotificationSound('notification_sound'),
+        sound: RawResourceAndroidNotificationSound('notification_sound'),
       );
 
       const iosDetails = DarwinNotificationDetails(
         sound: 'notification_sound.aiff',
       );
 
-      final details = NotificationDetails(
+      const details = NotificationDetails(
         android: androidDetails,
         iOS: iosDetails,
       );
@@ -113,13 +114,14 @@ class AudioAlarmService {
           'Your daily spiritual audio is ready',
           _getNextOccurrenceOfDay(hour, minute, dayOfWeek),
           details,
-          androidScheduleMode: AndroidScheduleMode.exactAndAllowWhileIdle,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           uiLocalNotificationDateInterpretation:
               UILocalNotificationDateInterpretation.absoluteTime,
           matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
         );
       } catch (e) {
-        print('Error setting daily alarm for $dayOfWeek: $e');
+        // Log error when logging framework is implemented
+        // print('Error setting daily alarm for $dayOfWeek: $e');
       }
     }
   }
@@ -129,7 +131,8 @@ class AudioAlarmService {
     try {
       await _notificationsPlugin.cancel(alarmId);
     } catch (e) {
-      print('Error cancelling alarm: $e');
+      // Log error when logging framework is implemented
+      // print('Error cancelling alarm: $e');
     }
   }
 
@@ -138,7 +141,7 @@ class AudioAlarmService {
     required Duration duration,
     required String trackTitle,
   }) async {
-    final androidDetails = AndroidNotificationDetails(
+    const androidDetails = AndroidNotificationDetails(
       'sleep_timer_channel',
       'Sleep Timers',
       importance: Importance.low,
@@ -147,7 +150,7 @@ class AudioAlarmService {
 
     const iosDetails = DarwinNotificationDetails();
 
-    final details = NotificationDetails(
+    const details = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -161,12 +164,13 @@ class AudioAlarmService {
         'Your audio "$trackTitle" has finished playing',
         scheduledTime,
         details,
-        androidScheduleMode: AndroidScheduleMode.exactAndAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );
     } catch (e) {
-      print('Error setting sleep timer: $e');
+      // Log error when logging framework is implemented
+      // print('Error setting sleep timer: $e');
     }
   }
 
@@ -175,7 +179,8 @@ class AudioAlarmService {
     try {
       await _notificationsPlugin.cancel(9999);
     } catch (e) {
-      print('Error cancelling sleep timer: $e');
+      // Log error when logging framework is implemented
+      // print('Error cancelling sleep timer: $e');
     }
   }
 

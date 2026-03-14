@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:spiritual_insights/config/theme_config.dart';
 import 'package:spiritual_insights/core/providers/firebase_providers.dart';
 import 'package:spiritual_insights/config/app_config.dart';
 import '../widgets/digital_mala_widget.dart';
@@ -17,11 +16,18 @@ class JapMalaScreen extends ConsumerWidget {
     final malaRepository = ref.watch(malaSessionRepositoryProvider);
 
     return Scaffold(
+      backgroundColor: const Color(0xFFFFF8F0), // Soft cream background
       appBar: AppBar(
-        title: const Text('Digital Jap Mala'),
+        title: const Text('🙏 Digital Jap Mala'),
         elevation: 0,
-        backgroundColor: AppTheme.backgroundColor,
-        foregroundColor: AppTheme.darkText,
+        backgroundColor: const Color(0xFFFFF8F0),
+        foregroundColor: const Color(0xFF1A1A2E),
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => Navigator.pop(context),
+        ),
+        iconTheme: const IconThemeData(color: Color(0xFFD4724D)),
       ),
       body: DigitalMala(
         beadCount: AppConfig.defaultBeadCount,
@@ -44,8 +50,9 @@ class JapMalaScreen extends ConsumerWidget {
 
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Counter reset'),
-              duration: Duration(milliseconds: 500),
+              content: Text('✅ Counter reset'),
+              backgroundColor: Color(0xFFD4724D),
+              duration: Duration(milliseconds: 800),
             ),
           );
         },

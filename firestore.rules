@@ -8,12 +8,30 @@ service cloud.firestore {
       allow write: if false; // Admin-only via backend
     }
 
-    // User profiles - users can only read/write their own
+    // User profiles and related data
     match /users/{userId} {
       allow read: if request.auth.uid == userId;
       allow create: if request.auth.uid == userId;
       allow update: if request.auth.uid == userId;
       allow delete: if false;
+
+      // Daily streaks
+      match /streaks/{document=**} {
+        allow read: if request.auth.uid == userId;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // User preferences
+      match /preferences/{document=**} {
+        allow read: if request.auth.uid == userId;
+        allow write: if request.auth.uid == userId;
+      }
+
+      // User history
+      match /history/{document=**} {
+        allow read: if request.auth.uid == userId;
+        allow write: if request.auth.uid == userId;
+      }
     }
 
     // Mala sessions - users can only access their own

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../controllers/audio_controller.dart';
-import 'audio_player_screen.dart';
+import '../screens/audio_player_screen.dart';
 
 class MiniPlayer extends ConsumerWidget {
   const MiniPlayer({Key? key}) : super(key: key);
@@ -29,7 +29,7 @@ class MiniPlayer extends ConsumerWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),

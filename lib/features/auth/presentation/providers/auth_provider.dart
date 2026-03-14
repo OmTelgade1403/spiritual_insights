@@ -140,6 +140,28 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     }
   }
 
+  Future<void> updateUserProfile({
+    required String bio,
+    required String favoriteTopic,
+    required bool notificationsEnabled,
+  }) async {
+    try {
+      final uid = _auth.currentUser?.uid;
+      if (uid == null) throw Exception('User not authenticated');
+
+      await _firestore.collection('users').doc(uid).update({
+        'bio': bio,
+        'favoriteTopic': favoriteTopic,
+        'notificationsEnabled': notificationsEnabled,
+        'profileCompleted': true,
+        'updatedAt': DateTime.now(),
+      });
+    } catch (e) {
+      state = AsyncValue.error(e, StackTrace.current);
+      rethrow;
+    }
+  }
+
   Future<void> signOut() async {
     try {
       await _auth.signOut();

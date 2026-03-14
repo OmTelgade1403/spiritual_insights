@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spiritual_insights/config/theme_config.dart';
+import 'package:spiritual_insights/core/providers/daily_streak_provider.dart';
 import '../widgets/feature_card.dart';
 import '../widgets/daily_quote_card.dart';
+import '../widgets/daily_streak_card.dart';
+import '../widgets/app_drawer.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -10,6 +13,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: AppTheme.backgroundColor,
@@ -24,16 +28,36 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings, color: AppTheme.primaryColor),
-            onPressed: () => _navigateToSettings(context),
+            onPressed: () => Navigator.pushNamed(context, '/settings'),
           ),
         ],
       ),
+      drawer: const AppDrawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Daily Streak Card
+              DailyStreakCard(
+                onCompleteTap: () async {
+                  await ref
+                      .read(dailyStreakStateProvider.notifier)
+                      .completeDaily(pointsEarned: 50);
+
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('🎉 Great job! You earned 50 points!'),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 24),
+
               // Daily Quote Card
               const DailyQuoteCard(),
               const SizedBox(height: 24),
@@ -122,14 +146,12 @@ class HomeScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+
+              const SizedBox(height: 24),
             ],
           ),
         ),
       ),
     );
-  }
-
-  void _navigateToSettings(BuildContext context) {
-    Navigator.pushNamed(context, '/settings');
   }
 }

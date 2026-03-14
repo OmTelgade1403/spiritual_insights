@@ -57,7 +57,7 @@ class SpiritualAlarmService {
         title,
         'Time for your spiritual practice: $trackName',
         tz.TZDateTime.from(scheduleDate, tz.local),
-        NotificationDetails(
+        const NotificationDetails(
           android: AndroidNotificationDetails(
             'spiritual_alarms',
             'Spiritual Alarms',
@@ -65,10 +65,10 @@ class SpiritualAlarmService {
             importance: Importance.max,
             priority: Priority.high,
             playSound: true,
-            sound: const RawResourceAndroidNotificationSound('temple_bell'),
+            sound: RawResourceAndroidNotificationSound('temple_bell'),
             fullScreenIntent: true,
           ),
-          iOS: const DarwinNotificationDetails(
+          iOS: DarwinNotificationDetails(
             presentSound: true,
           ),
         ),

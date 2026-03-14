@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/audio_track.dart';
 import '../controllers/audio_controller.dart';
 import '../widgets/mini_player.dart';
-import 'audio_player_screen.dart';
 
 class AudioHomeScreen extends ConsumerWidget {
   const AudioHomeScreen({Key? key}) : super(key: key);
@@ -25,7 +24,7 @@ class AudioHomeScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.alarm),
             onPressed: () {
-              // TODO: Open Alarm settings
+            
             },
           ),
         ],
@@ -122,7 +121,7 @@ class AudioHomeScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 8,
                       offset: const Offset(0, 4)),
                 ],
@@ -174,7 +173,7 @@ class AudioHomeScreen extends ConsumerWidget {
             borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
-                  color: saffronDark.withOpacity(0.3),
+                  color: saffronDark.withValues(alpha: 0.3),
                   blurRadius: 4,
                   offset: const Offset(0, 2)),
             ],

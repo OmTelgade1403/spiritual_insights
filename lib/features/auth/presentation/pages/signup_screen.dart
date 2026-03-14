@@ -57,10 +57,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           const SnackBar(content: Text('Account created successfully! 🎉')),
         );
 
-        // Navigate to home
+        // Navigate to profile setup
         Future.delayed(const Duration(milliseconds: 500), () {
           if (mounted) {
-            Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+            Navigator.of(context).pushReplacementNamed(AppRoutes.profileSetup);
           }
         });
       }
@@ -68,7 +68,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       setState(() {
         _errorMessage = e.toString().replaceAll('Exception: ', '');
       });
-      print('SignUp Error: $e');
+      // Log error when logging framework is implemented
+      // print('SignUp Error: $e');
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -132,9 +133,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               // Name Field
               TextField(
                 controller: _nameController,
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   hintText: 'Enter your name',
+                  hintStyle: TextStyle(color: Colors.grey[600]),
                   labelText: 'Full Name',
+                  labelStyle: const TextStyle(color: Color(0xFFFF6B6B)),
                   prefixIcon:
                       const Icon(Icons.person, color: Color(0xFFFFB366)),
                   border: OutlineInputBorder(
@@ -161,9 +165,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               // Email Field
               TextField(
                 controller: _emailController,
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   hintText: 'Enter your email',
+                  hintStyle: TextStyle(color: Colors.grey[600]),
                   labelText: 'Email',
+                  labelStyle: const TextStyle(color: Color(0xFFFF6B6B)),
                   prefixIcon: const Icon(Icons.email, color: Color(0xFFFFB366)),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -191,9 +198,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               TextField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   hintText: 'Enter your password',
+                  hintStyle: TextStyle(color: Colors.grey[600]),
                   labelText: 'Password',
+                  labelStyle: const TextStyle(color: Color(0xFFFF6B6B)),
                   prefixIcon: const Icon(Icons.lock, color: Color(0xFFFFB366)),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -238,7 +248,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               ),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
-                value: _selectedLanguage,
+                initialValue: _selectedLanguage,
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -280,7 +291,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               ),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
-                value: _selectedAgeGroup,
+                initialValue: _selectedAgeGroup,
+                style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),

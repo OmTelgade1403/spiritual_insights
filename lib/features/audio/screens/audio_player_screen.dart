@@ -75,7 +75,7 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.favorite_border),
-            onPressed: () {}, // TODO: Implement favorites locally Hive
+            onPressed: () {},
           ),
           IconButton(
             icon: const Icon(Icons.alarm_add),
@@ -104,7 +104,7 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                      color: saffronDark.withOpacity(0.3),
+                      color: saffronDark.withValues(alpha: 0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8)),
                 ],
@@ -175,7 +175,7 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
                   LinearProgressIndicator(
                       value: _downloadProgress,
                       color: saffronDark,
-                      backgroundColor: saffronLight.withOpacity(0.3)),
+                      backgroundColor: saffronLight.withValues(alpha: 0.3)),
                   const SizedBox(height: 8),
                   Text(
                       '${(_downloadProgress * 100).toStringAsFixed(0)}% Downloaded',

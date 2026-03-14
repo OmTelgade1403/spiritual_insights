@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
 
-/// App Theme Configuration
+/// App Theme Configuration - Vibrant Spiritual Theme
 class AppTheme {
   const AppTheme._();
 
-  // Color Palette - Soft Pastel & Temple-Inspired
-  static const Color primaryColor = Color(0xFF8B5D96); // Temple Purple
-  static const Color secondaryColor = Color(0xFFE8B4D0); // Soft Rose
-  static const Color tertiaryColor = Color(0xFFFFC966); // Warm Gold
-  static const Color backgroundColor = Color(0xFFFAF7F2); // Cream
+  // Color Palette - Vibrant & Playful (Kids Zone Style)
+  static const Color primaryColor =
+      Color(0xFF1ABC9C); // Vibrant Turquoise (Krishna)
+  static const Color secondaryColor = Color(0xFFFF6B6B); // Coral Red (Ram)
+  static const Color tertiaryColor =
+      Color(0xFFFFA500); // Vibrant Orange (Hanuman)
+  static const Color quaternaryColor =
+      Color(0xFFFFD700); // Golden Yellow (Ganesh)
+  static const Color backgroundColor =
+      Color(0xFFFBFCFD); // Very light background
   static const Color surfaceColor = Color(0xFFFFFFFF); // White
   static const Color errorColor = Color(0xFFD32F2F);
   static const Color successColor = Color(0xFF388E3C);
 
-  // Neutral Colors
-  static const Color darkText = Color(0xFF2C2C2C);
-  static const Color lightText = Color(0xFF757575);
-  static const Color dividerColor = Color(0xFFE0E0E0);
+  // Neutral Colors with good contrast
+  static const Color darkText = Color(0xFF1A1A2E); // Very dark for contrast
+  static const Color lightText = Color(0xFF5A5A5A);
+  static const Color dividerColor = Color(0xFFE8E8E8);
 
   // Light Theme
   static ThemeData get lightTheme {

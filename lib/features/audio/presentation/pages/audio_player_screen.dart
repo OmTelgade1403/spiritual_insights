@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 class AudioPlayerScreen extends ConsumerStatefulWidget {
   final String trackId;
@@ -21,7 +20,7 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
   bool _isFavorite = false;
   bool _showTimer = false;
   Duration _currentPosition = Duration.zero;
-  Duration _totalDuration = Duration(minutes: 12);
+  final Duration _totalDuration = const Duration(minutes: 12);
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +39,9 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
             onPressed: () {},
           ),
           IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.more_vert,
-              color: const Color(0xFFFF6B6B),
+              color: Color(0xFFFF6B6B),
             ),
             onPressed: () {},
           ),
@@ -323,23 +322,26 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
                   context: context,
                   initialTime: TimeOfDay.now(),
                 );
-                if (time != null) {
-                  Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Alarm set for ${time.format(context)}',
-                      ),
+                if (time == null) return;
+                if (!mounted) return;
+                // ignore: use_build_context_synchronously
+                Navigator.of(context).pop();
+                // ignore: use_build_context_synchronously
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      // ignore: use_build_context_synchronously
+                      'Alarm set for ${time.format(context)}',
                     ),
-                  );
-                }
+                  ),
+                );
               },
             ),
             const SizedBox(height: 16),
-            ListTile(
-              title: const Text('Repeat'),
-              subtitle: const Text('Daily'),
-              trailing: const Icon(Icons.arrow_forward),
+            const ListTile(
+              title: Text('Repeat'),
+              subtitle: Text('Daily'),
+              trailing: Icon(Icons.arrow_forward),
             ),
           ],
         ),

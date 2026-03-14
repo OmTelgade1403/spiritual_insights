@@ -12,7 +12,8 @@ class AudioMetadataService {
       final tracksData = jsonData['tracks'] as List;
       return tracksData.map((data) => AudioTrack.fromJson(data)).toList();
     } catch (e) {
-      print('Error loading audio metadata: $e');
+      // Log error when logging framework is implemented
+      // print('Error loading audio metadata: $e');
       return [];
     }
   }
@@ -25,7 +26,8 @@ class AudioMetadataService {
 
       return List<String>.from(jsonData['categories']);
     } catch (e) {
-      print('Error loading categories: $e');
+      // Log error when logging framework is implemented
+      // print('Error loading categories: $e');
       return [];
     }
   }

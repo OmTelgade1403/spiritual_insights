@@ -181,8 +181,8 @@ class _ColoringGameScreenState extends ConsumerState<ColoringGameScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
                 3,
-                (index) => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                (index) => const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4),
                   child: Icon(
                     Icons.star,
                     color: Colors.amber,

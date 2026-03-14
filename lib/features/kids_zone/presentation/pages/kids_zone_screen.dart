@@ -69,8 +69,6 @@ class KidsZoneScreen extends ConsumerWidget {
                 // Story Cards Grid - Fixed responsive layout
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final cardWidth =
-                        (constraints.maxWidth - 12) / 2; // Account for spacing
                     return GridView.count(
                       crossAxisCount: 2,
                       mainAxisSpacing: 12,

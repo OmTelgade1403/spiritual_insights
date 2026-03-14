@@ -5,6 +5,7 @@ import '../../data/repositories/user_repository.dart';
 import '../../data/repositories/daily_content_repository.dart';
 import '../../data/repositories/mala_session_repository.dart';
 import '../../data/repositories/content_repository.dart';
+import '../../services/api_service.dart';
 
 // Firestore instance provider
 final firestoreProvider = Provider<FirebaseFirestore>((ref) {
@@ -46,4 +47,35 @@ final authStateProvider = StreamProvider<User?>((ref) {
 final currentUserIdProvider = Provider<String?>((ref) {
   final authState = ref.watch(authStateProvider);
   return authState.whenData((user) => user?.uid).value;
+});
+
+// API Service provider
+final apiServiceProvider = Provider<ApiService>((ref) {
+  return ApiService();
+});
+
+// Selected category provider for filtering
+final selectedCategoryProvider = StateProvider<String>((ref) => 'All');
+
+// User profile data provider
+final userProfileProvider =
+    FutureProvider.family<Map<String, dynamic>?, String>((ref, userId) async {
+  final firestore = ref.watch(firestoreProvider);
+  try {
+    final doc = await firestore.collection('users').doc(userId).get();
+    return doc.data();
+  } catch (e) {
+    throw Exception('Failed to load user profile: $e');
+  }
+});
+
+// Real-time user data stream
+final userDataStreamProvider =
+    StreamProvider.family<Map<String, dynamic>?, String>((ref, userId) {
+  final firestore = ref.watch(firestoreProvider);
+  return firestore
+      .collection('users')
+      .doc(userId)
+      .snapshots()
+      .map((doc) => doc.data());
 });

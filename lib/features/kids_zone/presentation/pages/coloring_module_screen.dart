@@ -71,12 +71,12 @@ class ColoringModuleScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            const Card(
+            Card(
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    Text(
+                    const Text(
                       'Learn while you color!',
                       style: TextStyle(
                         fontSize: 16,
@@ -84,12 +84,12 @@ class ColoringModuleScreen extends ConsumerWidget {
                         color: Color(0xFFFF6B6B),
                       ),
                     ),
-                    SizedBox(height: 12),
-                    Text(
+                    const SizedBox(height: 12),
+                    const Text(
                       'Follow the numbers to color each section:',
                       style: TextStyle(fontSize: 13),
                     ),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [

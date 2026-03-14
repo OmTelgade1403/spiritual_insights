@@ -159,8 +159,8 @@ sealed class AudioPlayerState {
   const factory AudioPlayerState.playing({
     required AudioTrack track,
     required Duration duration,
-    Duration? currentPosition,
-    bool? isPlaying,
+    Duration currentPosition,
+    bool isPlaying,
   }) = _Playing;
   const factory AudioPlayerState.error(String message) = _Error;
 }

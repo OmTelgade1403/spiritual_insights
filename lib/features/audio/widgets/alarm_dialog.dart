@@ -105,7 +105,7 @@ class _AlarmDialogState extends State<AlarmDialog> {
           const SizedBox(height: 16),
           SwitchListTile(
             title: const Text('Repeat Daily'),
-            activeColor: saffronDark,
+            activeThumbColor: saffronDark,
             value: _repeatDaily,
             onChanged: (bool value) {
               setState(() {
