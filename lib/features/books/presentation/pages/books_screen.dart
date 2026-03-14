@@ -9,11 +9,12 @@ class BooksScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Books & PDFs'),
+        title: const Text('📚 Books & PDFs'),
         elevation: 0,
-        backgroundColor: AppTheme.backgroundColor,
-        foregroundColor: AppTheme.darkText,
+        backgroundColor: const Color(0xFF1ABC9C),
+        foregroundColor: Colors.white,
       ),
+      backgroundColor: const Color(0xFFFAF7F2),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -21,67 +22,153 @@ class BooksScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Search Bar
-              TextField(
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: 'Search books...',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
+              Container(
+                decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: TextField(
+                  decoration: InputDecoration(
+                    prefixIcon:
+                        const Icon(Icons.search, color: Color(0xFF1ABC9C)),
+                    hintText: 'Search books...',
+                    hintStyle: const TextStyle(color: Color(0xFF5A5A5A)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF1ABC9C),
+                        width: 0.5,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF1ABC9C),
+                        width: 0.5,
+                      ),
+                    ),
+                    filled: true,
+                    fillColor: Colors.white,
                   ),
-                  filled: true,
-                  fillColor: const Color(0xFFF5F5F5),
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
 
-              Text(
-                '📚 Spiritual Books',
-                style: Theme.of(context).textTheme.headlineMedium,
+              // Spiritual Books Section
+              Row(
+                children: [
+                  const Text(
+                    '📖 Spiritual Books',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF1A1A2E),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1ABC9C).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Text(
+                      '6 books',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1ABC9C),
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
 
               GridView.count(
                 crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 14,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 0.7,
+                childAspectRatio: 0.65,
                 children: List.generate(
                   6,
                   (index) => _buildBookCard(
-                    'Book Title ${index + 1}',
+                    'Book ${index + 1}',
                     'Author Name',
-                    index % 2 == 0 ? '156 pages' : '234 pages',
+                    index % 3 == 0
+                        ? [const Color(0xFF1ABC9C), const Color(0xFFFF6B6B)]
+                        : index % 3 == 1
+                            ? [const Color(0xFFFFA500), const Color(0xFFFF6B6B)]
+                            : [
+                                const Color(0xFFFFD700),
+                                const Color(0xFF1ABC9C)
+                              ],
+                    '${100 + index * 20} pages',
                   ),
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
 
-              Text(
-                '🎨 Kids Activity Books',
-                style: Theme.of(context).textTheme.headlineMedium,
+              // Kids Activity Books Section
+              Row(
+                children: [
+                  const Text(
+                    '🎨 Kids Activity Books',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF1A1A2E),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF6B6B).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Text(
+                      '4 books',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFFF6B6B),
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
 
               GridView.count(
                 crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 14,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 0.7,
+                childAspectRatio: 0.65,
                 children: List.generate(
                   4,
                   (index) => _buildBookCard(
-                    'Coloring Book ${index + 1}',
+                    'Activity Book ${index + 1}',
                     'For Kids',
-                    '${(index + 1) * 20} pages',
+                    index % 2 == 0
+                        ? [const Color(0xFFFF6B6B), const Color(0xFFFFA500)]
+                        : [const Color(0xFF1ABC9C), const Color(0xFFFFD700)],
+                    '${20 + index * 10} pages',
                   ),
                 ),
               ),
@@ -92,16 +179,17 @@ class BooksScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBookCard(String title, String author, String pages) {
+  Widget _buildBookCard(
+      String title, String author, List<Color> gradientColors, String pages) {
     return GestureDetector(
       onTap: () {},
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 8,
+              color: gradientColors[0].withValues(alpha: 0.15),
+              blurRadius: 12,
               offset: const Offset(0, 4),
             ),
           ],
@@ -111,27 +199,50 @@ class BooksScreen extends ConsumerWidget {
           children: [
             // Book Cover
             Container(
-              height: 160,
+              height: 150,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    AppTheme.primaryColor.withValues(alpha: 0.7),
-                    AppTheme.secondaryColor.withValues(alpha: 0.7),
-                  ],
+                  colors: gradientColors,
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(12),
-                  topRight: Radius.circular(12),
+                  topLeft: Radius.circular(14),
+                  topRight: Radius.circular(14),
                 ),
               ),
-              child: Center(
-                child: Icon(
-                  Icons.library_books,
-                  size: 48,
-                  color: Colors.white.withValues(alpha: 0.8),
-                ),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Icon(
+                      Icons.library_books_rounded,
+                      size: 54,
+                      color: Colors.white.withValues(alpha: 0.7),
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.4),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Text(
+                        '⭐ New',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -141,10 +252,10 @@ class BooksScreen extends ConsumerWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: const BoxDecoration(
-                  color: AppTheme.surfaceColor,
+                  color: Colors.white,
                   borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(12),
-                    bottomRight: Radius.circular(12),
+                    bottomLeft: Radius.circular(14),
+                    bottomRight: Radius.circular(14),
                   ),
                 ),
                 child: Column(
@@ -159,16 +270,18 @@ class BooksScreen extends ConsumerWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                             fontSize: 13,
+                            color: Color(0xFF1A1A2E),
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           author,
                           style: const TextStyle(
-                            color: AppTheme.lightText,
+                            color: Color(0xFF5A5A5A),
                             fontSize: 11,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
@@ -179,14 +292,15 @@ class BooksScreen extends ConsumerWidget {
                         Text(
                           pages,
                           style: const TextStyle(
-                            color: AppTheme.lightText,
+                            color: Color(0xFF5A5A5A),
                             fontSize: 10,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const Icon(
-                          Icons.arrow_forward,
+                          Icons.arrow_forward_rounded,
                           size: 16,
-                          color: AppTheme.primaryColor,
+                          color: Color(0xFF1ABC9C),
                         ),
                       ],
                     ),

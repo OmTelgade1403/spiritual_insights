@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spiritual_insights/config/theme_config.dart';
 import 'package:spiritual_insights/services/api_service.dart';
+import 'package:spiritual_insights/core/routing/app_routes.dart';
+import 'package:spiritual_insights/features/auth/presentation/providers/auth_provider.dart';
 
 class HomeScreenImproved extends ConsumerStatefulWidget {
   const HomeScreenImproved({Key? key}) : super(key: key);
@@ -177,110 +179,294 @@ class _HomeScreenImprovedState extends ConsumerState<HomeScreenImproved>
     );
   }
 
-  // DAILY JAP PROGRESS CARD
+  // DAILY JAP PROGRESS CARD - SPIRITUAL JOURNEY
   Widget _buildDailyJapCard() {
     return Consumer(
       builder: (context, ref, child) {
         final japCount = 42; // Mock value - replace with actual from DB
         final totalBeads = 108;
         final progress = japCount / totalBeads;
+        final streak = 15; // Mock value
+
+        // Daily mantras for inspiration
+        final mantras = [
+          '🕉️ OM - The sound of the universe',
+          '❤️ GOVIND BOLO - Call upon the divine',
+          '✨ SHANTI - Peace within yourself',
+          '🔥 ASHIRWAD - Blessings for all',
+          '💫 Krishna - Divine love eternal',
+        ];
+
+        final todayMantra = mantras[DateTime.now().day % mantras.length];
 
         return GestureDetector(
           onTap: () => Navigator.pushNamed(context, '/jap_mala'),
           child: Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFF5E6D3).withValues(alpha: 0.8),
-                  const Color(0xFFFFE5CC).withValues(alpha: 0.6),
+                  const Color(0xFF1ABC9C).withValues(alpha: 0.12),
+                  const Color(0xFFFF6B6B).withValues(alpha: 0.08),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFFD4724D).withValues(alpha: 0.2),
+                color: const Color(0xFF1ABC9C).withValues(alpha: 0.25),
                 width: 1.5,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFD4724D).withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+                  color: const Color(0xFF1ABC9C).withValues(alpha: 0.12),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
               ],
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Beads Count
+                // Header with title and mantra badge
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Today\'s JAP Progress',
+                          '🧘 Spiritual Journey',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: Color(0xFF1A1A2E),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 6),
                         Text(
-                          '$japCount of $totalBeads beads',
-                          style: const TextStyle(
+                          'Today\'s practice session',
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF5A5A5A),
+                            color: Color(0xFF1ABC9C).withValues(alpha: 0.8),
                           ),
                         ),
                       ],
                     ),
+                    // Streak Badge
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 8),
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD4724D).withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(8),
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF6B6B), Color(0xFFFFA500)],
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color:
+                                const Color(0xFFFF6B6B).withValues(alpha: 0.2),
+                            blurRadius: 8,
+                          ),
+                        ],
                       ),
                       child: Text(
-                        '${(progress * 100).toStringAsFixed(0)}%',
+                        '🔥 $streak Day Streak',
                         style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFFD4724D),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                // Progress Bar
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 12,
-                    backgroundColor:
-                        const Color(0xFFE8D4C0).withValues(alpha: 0.5),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFFD4724D),
+                const SizedBox(height: 20),
+
+                // Daily Mantra
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1ABC9C).withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: const Color(0xFF1ABC9C).withValues(alpha: 0.2),
+                      width: 1,
+                    ),
+                  ),
+                  child: Text(
+                    todayMantra,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF1A1A2E),
+                      height: 1.5,
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
-                // Continue JAP Button
+                const SizedBox(height: 18),
+
+                // Progress Circle & Count
+                Row(
+                  children: [
+                    // Circular Progress
+                    Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: [
+                            const Color(0xFF1ABC9C).withValues(alpha: 0.2),
+                            const Color(0xFFFF6B6B).withValues(alpha: 0.1),
+                          ],
+                        ),
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            width: 80,
+                            height: 80,
+                            child: CircularProgressIndicator(
+                              value: progress,
+                              strokeWidth: 6,
+                              backgroundColor:
+                                  Colors.grey.withValues(alpha: 0.2),
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                Color(0xFF1ABC9C),
+                              ),
+                            ),
+                          ),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                japCount.toString(),
+                                style: const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF1ABC9C),
+                                ),
+                              ),
+                              Text(
+                                '/$totalBeads',
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF5A5A5A),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+
+                    // Info Section
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${(progress * 100).toStringAsFixed(0)}%',
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFF1A1A2E),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Complete today',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF5A5A5A),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Mini Badges
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFFD700)
+                                      .withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: const Text(
+                                  '⭐ 39 remaining',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFFFFD700),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+
+                // Meditation Prompt & CTA
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF6B6B).withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: const Color(0xFFFF6B6B).withValues(alpha: 0.2),
+                      width: 1,
+                    ),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text(
+                        '💭',
+                        style: TextStyle(fontSize: 18),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Take a moment for mindfulness',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF1A1A2E),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Action Button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () => Navigator.pushNamed(context, '/jap_mala'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFD4724D),
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF1ABC9C), Color(0xFFFF6B6B)],
+                      ),
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -974,18 +1160,27 @@ class _HomeScreenImprovedState extends ConsumerState<HomeScreenImproved>
                             child: const Text('Cancel'),
                           ),
                           TextButton(
-                            onPressed: () {
+                            onPressed: () async {
                               Navigator.pop(context);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('👋 Logged out successfully'),
-                                  backgroundColor: Color(0xFFD4724D),
-                                ),
-                              );
+                              await ref
+                                  .read(authStateProvider.notifier)
+                                  .signOut();
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('👋 Logged out successfully'),
+                                    backgroundColor: Color(0xFF1ABC9C),
+                                  ),
+                                );
+                                Navigator.of(context).pushNamedAndRemoveUntil(
+                                  AppRoutes.signIn,
+                                  (route) => false,
+                                );
+                              }
                             },
                             child: const Text(
                               'Logout',
-                              style: TextStyle(color: Color(0xFFD4724D)),
+                              style: TextStyle(color: Colors.red),
                             ),
                           ),
                         ],
@@ -993,7 +1188,7 @@ class _HomeScreenImprovedState extends ConsumerState<HomeScreenImproved>
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFD4724D),
+                    backgroundColor: const Color(0xFF1ABC9C),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(

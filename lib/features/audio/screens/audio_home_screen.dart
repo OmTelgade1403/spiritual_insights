@@ -7,24 +7,26 @@ import '../widgets/mini_player.dart';
 class AudioHomeScreen extends ConsumerWidget {
   const AudioHomeScreen({Key? key}) : super(key: key);
 
-  static const Color creamBg = Color(0xFFFDFBF7);
-  static const Color saffronDark = Color(0xFFD35400);
-  static const Color saffronLight = Color(0xFFE67E22);
+  static const Color primaryColor = Color(0xFF1ABC9C);
+  static const Color secondaryColor = Color(0xFFFF6B6B);
+  static const Color tertiaryColor = Color(0xFFFFA500);
+  static const Color quaternaryColor = Color(0xFFFFD700);
+  static const Color creamBg = Color(0xFFFAF7F2);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: creamBg,
       appBar: AppBar(
-        title: const Text('Spiritual Insights',
+        title: const Text('🎵 Spiritual Audio',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        backgroundColor: saffronDark,
+        backgroundColor: primaryColor,
         elevation: 0,
         actions: [
           IconButton(
             icon: const Icon(Icons.alarm),
             onPressed: () {
-            
+              // Navigate to alarm settings
             },
           ),
         ],
@@ -47,7 +49,7 @@ class AudioHomeScreen extends ConsumerWidget {
                   const SizedBox(height: 24),
 
                   _buildSectionTitle('Recommended Chants'),
-                  _buildHorizontalList(ref), // Mocks
+                  _buildHorizontalList(ref),
 
                   const SizedBox(height: 24),
                   _buildSectionTitle('Categories'),
@@ -75,9 +77,9 @@ class AudioHomeScreen extends ConsumerWidget {
       child: Text(
         title,
         style: const TextStyle(
-          fontSize: 22,
+          fontSize: 20,
           fontWeight: FontWeight.bold,
-          color: saffronDark,
+          color: Color(0xFF1A1A2E),
         ),
       ),
     );
@@ -98,6 +100,156 @@ class AudioHomeScreen extends ConsumerWidget {
           title: 'Achyutam Keshavam',
           artist: 'Vikram',
           category: 'Bhajans',
+          url: 'https://example.com/audio2.mp3',
+          artUri: 'https://example.com/art2.jpg'),
+    ];
+
+    return SizedBox(
+      height: 140,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: mockTracks.length,
+        itemBuilder: (context, index) {
+          final track = mockTracks[index];
+          final colors = [
+            [primaryColor, secondaryColor],
+            [tertiaryColor, secondaryColor],
+            [quaternaryColor, primaryColor],
+          ];
+          final cardColors = colors[index % colors.length];
+
+          return GestureDetector(
+            onTap: () {
+              ref.read(audioControllerProvider.notifier).playTrack(track);
+            },
+            child: Container(
+              width: 130,
+              margin: const EdgeInsets.only(right: 12),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    cardColors[0].withValues(alpha: 0.8),
+                    cardColors[1].withValues(alpha: 0.6),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: cardColors[0].withValues(alpha: 0.2),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.music_note_rounded,
+                      color: Colors.white, size: 44),
+                  const SizedBox(height: 10),
+                  Text(
+                    track.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    track.artist,
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: Colors.white.withValues(alpha: 0.8),
+                      fontWeight: FontWeight.w500,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildCategoryGrid() {
+    final categories = [
+      ('Stotras & Chants', '🕉️', primaryColor, secondaryColor),
+      ('Bhajans', '❤️', tertiaryColor, primaryColor),
+      ('Marathi Abhang', '🎵', secondaryColor, quaternaryColor),
+      ('Mantras', '✨', quaternaryColor, tertiaryColor),
+      ('Aarti', '🔥', primaryColor, tertiaryColor),
+    ];
+
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 1.2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: categories.length,
+      itemBuilder: (context, index) {
+        final (name, emoji, color1, color2) = categories[index];
+        return Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                color1.withValues(alpha: 0.85),
+                color2.withValues(alpha: 0.7),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [
+              BoxShadow(
+                color: color1.withValues(alpha: 0.25),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () {
+                // Navigate to category
+              },
+              borderRadius: BorderRadius.circular(14),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(emoji, style: const TextStyle(fontSize: 36)),
+                  const SizedBox(height: 8),
+                  Text(
+                    name,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
           url: 'https://example.com/audio2.mp3',
           artUri: 'https://example.com/art2.jpg'),
     ];
